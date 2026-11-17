@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="GroupProjectClassesSem2/GroupProjectClassesSem2.vcxproj" />
+</Solution>

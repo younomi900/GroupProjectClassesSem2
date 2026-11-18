@@ -37,25 +37,21 @@ void CItem::SetDiscountRate(double discountRate)
 
 int CItem::GetCode(void)
 {
-	// TODO: Add your implementation code here.
 	return m_Code;
 }
 
 string CItem::GetDescription(void)
 {
-	// TODO: Add your implementation code here.
 	return m_Description;
 }
 
 double CItem::GetPrice(void)
 {
-	// TODO: Add your implementation code here.
 	return m_Price;
 }
 
 double CItem::GetDiscountRate(void)
 {
-	// TODO: Add your implementation code here.
 	return m_DiscountRate;
 }
 
@@ -69,7 +65,10 @@ bool CItem::HasCode(int searchCode)
 
 void CItem::Display(void)
 {
-	// TODO: Add your implementation code here.
+	cout << "Code: " << m_Code << endl;
+	cout << "Description: " << m_Description << endl;
+	cout << "Price: " << m_Price << endl;
+	cout << "Discount Rate: " << m_DiscountRate << endl;
 }
 
 double CItem::GetDiscount(void)

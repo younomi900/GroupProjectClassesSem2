@@ -1,6 +1,5 @@
 // #pragma once //caused compile errors on my home machine. should work in visual studio 
-#include <CItem.h>
-#include <stdio.h>
+#include "CItem.h"
 #include <string>
 #include <iostream>
 //#include <cstdlib>
@@ -19,7 +18,7 @@ int main()
     CItem itemList[5];
 
     //INSERT MENU FUNCTIONALITY; alyssa
-    cout << "menu\n\n" << endl; // if youre reading this check out slishkom pozdno - bilbordy. its a good song (билборды - слишком поздно)
+    cout << "menu\nnote: the first character of your input is used\n\n" << endl; // if youre reading this check out slishkom pozdno - bilbordy. its a good song (билборды - слишком поздно)
     cout << "1. Initialize Price List" << endl; // cout is written multiple times for readability, -
     cout << "2. Display Full Price List" << endl; // - as maximum code efficiency is not exactly a priority here.
     cout << "3. Add Item to List" << endl;
@@ -41,7 +40,7 @@ int main()
         try {
             cin >> user_choice;
             converted_uc = stoi(user_choice);
-            if(converted_uc < 0 || converted_uc > 9){
+            if(user_choice.size() == 1 && converted_uc[0] >= 0 & converted_uc <= 9){
                 throw(converted_uc);
             }
             else{cout << "yay!" << endl;}
@@ -52,6 +51,9 @@ int main()
             // if the value entered is not within 0-9, -
             // - repeat until a valid value is entered
         }
+        catch(const std::invalid_argument& e){cout << "First character read was not a valid number. Please try again." << endl;}
+        catch{const std::out_of_range& e){cout << "Number was too large. Please try again." << endl;}
+        catch{const std::exception& e){cout << "Unexpected error. Please try again." << endl;}
         cout << user_choice << " / " << converted_uc << endl; //debug
     }
     cout << user_choice << " / eof / " << converted_uc << endl; //debug

@@ -5,6 +5,11 @@
 //#include <cstdlib>
 using namespace std;
 
+//FUNCTION PROTOTYPES
+
+void DoInitializePriceList(void);
+void DoDisplayFullPriceList(void);
+
 
 // proof this is not ai can be grabbed from my ssh server in person
 // this is not a publicly accessible server for obvious reasons
@@ -52,8 +57,8 @@ int main()
             // - repeat until a valid value is entered
         }
         catch(const std::invalid_argument& e){cout << "First character read was not a valid number. Please try again." << endl;}
-        catch{const std::out_of_range& e){cout << "Number was too large. Please try again." << endl;}
-        catch{const std::exception& e){cout << "Unexpected error. Please try again." << endl;}
+        catch(const std::out_of_range& e){cout << "Number was too large. Please try again." << endl;}
+        catch(const std::exception& e){cout << "Unexpected error. Please try again." << endl;}
         cout << user_choice << " / " << converted_uc << endl; //debug
     }
     cout << user_choice << " / eof / " << converted_uc << endl; //debug
@@ -64,9 +69,10 @@ int main()
             return 0;
             break; // likely wont run, but its here just in case
         case 1:
-            //CItem.function1(); // and so on
+            DoInitializePriceList();
             break;
         case 2:
+            DoDisplayFullPriceList();
             break;
         case 3:
             break;

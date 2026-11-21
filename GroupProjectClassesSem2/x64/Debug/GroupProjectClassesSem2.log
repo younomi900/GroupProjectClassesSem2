@@ -1,0 +1,4 @@
+﻿  CItem.cpp
+  GroupProjectClassesSem2.cpp
+  Generating Code...
+C:\Users\szymo\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(48,57): error C2109: subscript requires array or pointer type

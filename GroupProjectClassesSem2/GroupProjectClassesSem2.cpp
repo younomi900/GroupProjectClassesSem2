@@ -11,19 +11,22 @@ void DoInitializePriceList(void);
 void DoDisplayFullPriceList(void);
 
 
-// proof this is not ai can be grabbed from my ssh server in person
+// proof this is not ai generated can be grabbed from my ssh server in person
 // this is not a publicly accessible server for obvious reasons
-// there is also a full uncut recording of my time programming that can be provided upon request
-// i am morally and politically opposed to the use of generative -
-// - ai in a consumer context.
+// longer programming sessions (>10mins) are being recorded for further proof.
 // thanks. - alyssa ()
+
+// p.s. in the case of a signature which is not present,
+// changes and blame can be found on the github repo.
+// the github repo is invite-only.
+// to gain access, contact naomi
 
 int main()
 {
     CItem itemList[5];
 
     //INSERT MENU FUNCTIONALITY; alyssa
-    cout << "menu\nnote: the first character of your input is used\n\n" << endl; // if youre reading this check out slishkom pozdno - bilbordy. its a good song (билборды - слишком поздно)
+    cout << "menu\nnote: the first character of your input is used\n\n" << endl;
     cout << "1. Initialize Price List" << endl; // cout is written multiple times for readability, -
     cout << "2. Display Full Price List" << endl; // - as maximum code efficiency is not exactly a priority here.
     cout << "3. Add Item to List" << endl;
@@ -31,21 +34,22 @@ int main()
     cout << "5. Set Item Discount Rate" << endl;
     cout << "6. Display Item" << endl;
     cout << "7. Order Cost" << endl;
-    cout << "8. Total Invoice" << endl; // фотографирую закат is also pretty good
-    cout << "9. Remove Item from List" << endl; // and холод
+    cout << "8. Total Invoice" << endl;
+    cout << "9. Remove Item from List" << endl;
     cout << "0. Quit" << endl;
     
     string user_choice = "10";
     int converted_uc = stoi(user_choice);// conversion to handle non-integer input
 
     while(user_choice == "10"){ // this whole block can probably be optimised a little but this is the simplest way at my current skill level to make this concept work.
-    cout << user_choice << " / " << converted_uc << endl; // if i have done this correctly, the program should successfully handle any input. i have tried everything save for pasting an entire binary file in, and it handled it as expected. UPDATE: 
-    user_choice = "10"; // repeating these so that the while loop
-    converted_uc = stoi(user_choice); // doesnt accidentally exit
+    cout << user_choice << " / " << converted_uc << endl; //debug line - if i have done this correctly, the program should successfully handle any input. i have tried everything save for pasting an entire binary file in, and it handled it as expected.
+    user_choice = "10"; // repeating these so that the while loop -
+    converted_uc = stoi(user_choice); // - doesnt accidentally exit
         try {
             cin >> user_choice;
             converted_uc = stoi(user_choice);
-            if(user_choice.size() == 1 && converted_uc[0] >= 0 & converted_uc <= 9){
+            cout << user_choice << " / eof / " << converted_uc << endl; //debug
+            if(user_choice.size() == 1 && converted_uc >= 0 & converted_uc <= 9){
                 throw(converted_uc);
             }
             else{cout << "yay!" << endl;}
@@ -56,6 +60,7 @@ int main()
             // if the value entered is not within 0-9, -
             // - repeat until a valid value is entered
         }
+        // internet resources 
         catch(const std::invalid_argument& e){cout << "First character read was not a valid number. Please try again." << endl;}
         catch(const std::out_of_range& e){cout << "Number was too large. Please try again." << endl;}
         catch(const std::exception& e){cout << "Unexpected error. Please try again." << endl;}
@@ -63,16 +68,16 @@ int main()
     }
     cout << user_choice << " / eof / " << converted_uc << endl; //debug
     
-    switch(converted_uc){
+    switch(converted_uc){ // THIS SWITCH SHOULD BE LEFT AT THE END OF THE CODE IN CASE OF A DEFAULT, WHERE THE CODE SHOULD TERMINATE, AND THE NEXT LINE AFTER THE SWITCH WILL ALSO TERMINATE
         case 0:
             cout << "exiting" << endl;
             return 0;
             break; // likely wont run, but its here just in case
         case 1:
-            DoInitializePriceList();
+            DoInitializePriceList(); // szymon
             break;
         case 2:
-            DoDisplayFullPriceList();
+            DoDisplayFullPriceList(); // szymon
             break;
         case 3:
             break;

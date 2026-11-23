@@ -28,8 +28,6 @@ public:
 	//BASIC FUNCTIONS - NAOMI
 	
 	//ADD THE REST OF THE CALLBACK FUNCTIONS
-	void DoInitializePriceList(void);
-	void DoDisplayFullPriceList(void);
 	//AddItem
 	//SetItemPrice
 	//SetItemDiscountRate

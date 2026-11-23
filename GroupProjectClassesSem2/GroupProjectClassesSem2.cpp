@@ -11,6 +11,11 @@ void DoInitializePriceList(void);
 void DoDisplayFullPriceList(void);
 
 
+
+
+void DoOrderCost(void);//Naomi
+void DoTotalInvoice(void);//Naomi
+
 // proof this is not ai generated can be grabbed from my ssh server in person
 // this is not a publicly accessible server for obvious reasons
 // longer programming sessions (>10mins) are being recorded for further proof.
@@ -23,7 +28,8 @@ void DoDisplayFullPriceList(void);
 
 int main()
 {
-    CItem itemList[5];
+    CItem itemlist[5];
+    int numitems = 5;
 
     //INSERT MENU FUNCTIONALITY; alyssa
     cout << "menu\nnote: the first character of your input is used\n\n" << endl;
@@ -98,4 +104,43 @@ int main()
     }
 
     return 0;
+}
+
+void DoOrderCost(void)
+{
+    int code, quan;
+
+    double cost;
+
+    char response;
+
+    cout << "Enter Item Code and Quantity: ";
+
+    cin >> code >> quan;
+
+    for (int i = 0; i < 5; i++)
+    {
+        if (itemlist[i].HasCode() == true)
+        {
+            cout << "Discount? (y/n) ";
+
+            cin >> response;
+
+            if (response == 'y' || response == 'Y')
+            {
+               cost = (quan * itemlist[i].GetPrice()) * itemlist[i].GetDiscount();
+            }
+            else
+            {
+               cost = quan * itemlist[i].GetPrice();
+            }
+            cout << "The total cost is: " << cost;
+        }
+    }
+
+}
+
+void DoTotalInvoice(void)
+{
+
 }

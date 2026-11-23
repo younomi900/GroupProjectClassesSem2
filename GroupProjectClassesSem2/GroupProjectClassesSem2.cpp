@@ -25,12 +25,10 @@ void DoTotalInvoice(void);//Naomi
 // changes and blame can be found on the github repo.
 // the github repo is invite-only.
 // to gain access, contact naomi
-
+CItem itemlist[5];
+int numitems = 0;
 int main()
 {
-    CItem itemlist[5];
-    int numitems = 5;
-
     //INSERT MENU FUNCTIONALITY; alyssa
     cout << "menu\nnote: the first character of your input is used\n\n" << endl;
     cout << "1. Initialize Price List" << endl; // cout is written multiple times for readability, -
@@ -55,7 +53,7 @@ int main()
             cin >> user_choice;
             converted_uc = stoi(user_choice);
             cout << user_choice << " / eof / " << converted_uc << endl; //debug
-            if(user_choice.size() == 1 && converted_uc >= 0 & converted_uc <= 9){
+            if(user_choice.size() == 1 && converted_uc >= 0 && converted_uc <= 9){
                 throw(converted_uc);
             }
             else{cout << "yay!" << endl;}
@@ -106,6 +104,53 @@ int main()
     return 0;
 }
 
+void DoInitializePriceList(void)
+{
+    double price = 0.0;
+    const int count = 5;
+
+    if (numitems > 0) //this condition allows the user to overwrite the previous list if it exists.
+    {
+        char response;
+        cout << "A price list already exists. Do you want to start over? (Y/N)";
+        cin >> response;
+        if (response != 'Y' && response != 'y')
+        {
+            cout << "existing list kept.";
+            return; //ends the function
+        }
+    }
+
+    for (int i = 0; i < count; i++) //loops until every value in the list has a price assigned
+    {
+        do
+        {
+            cout << "Please enter the price for item " << (i + 1) << ": ";
+            if (!(cin >> price))
+            {
+                cin.clear(); //clears error flags, allowing cin stream to be used again
+                cin.ignore(1000, '\n'); //discards leftover input from the input buffer (large number of characters for simplicity)
+
+            }
+            if (price < 0)
+            {
+                cout << "Please enter a number larger than 0."; //since the user's input was less than 0, the do/while loop gets repeated
+            }
+        } while (price < 0);
+        numitems += 1;
+        itemlist[i].SetPrice(price);
+    }
+    cout << "Price list initialized.\n";
+}
+
+void DoDisplayFullPriceList()
+{
+    for (int i = 0; i < 5; i++)
+    {
+        cout << "The price for item " << (i + 1) << " is: " << itemlist[i].GetPrice(); //lists all values by iterating through each value in the array
+    }
+}
+
 void DoOrderCost(void)
 {
     int code, quan;
@@ -142,5 +187,10 @@ void DoOrderCost(void)
 
 void DoTotalInvoice(void)
 {
+    double totalcost = 0;
 
+    for (int i = 0; i < numitems; i++)
+    {
+        totalcost += itemlist[i].GetPrice();
+    }
 }

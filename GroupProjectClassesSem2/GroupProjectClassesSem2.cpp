@@ -165,7 +165,7 @@ void DoOrderCost(void)
 
     for (int i = 0; i < 5; i++)
     {
-        if (itemlist[i].HasCode() == true)
+        if (itemlist[i].HasCode(code) == true)
         {
             cout << "Discount? (y/n) ";
 

@@ -1,0 +1,2 @@
+﻿GroupProjectClassesSem2.obj : error LNK2005: "int itemCount" (?itemCount@@3HA) already defined in CItem.obj
+C:\Users\szymo\source\repos\GroupProjectClassesSem2\x64\Debug\GroupProjectClassesSem2.exe : fatal error LNK1169: one or more multiply defined symbols found

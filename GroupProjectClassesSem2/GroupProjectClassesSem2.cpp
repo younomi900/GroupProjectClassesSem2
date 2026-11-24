@@ -7,11 +7,11 @@ using namespace std;
 
 //FUNCTION PROTOTYPES
 
-void DoInitializePriceList(void);
-void DoDisplayFullPriceList(void);
+void DoInitializePriceList(void);//Szymon
+void DoDisplayFullPriceList(void);//Szymom
 
-
-
+void DoAddItemToList(void);//Taras
+void DoSetItemPrice(void);//Taras
 
 void DoOrderCost(void);//Naomi
 void DoTotalInvoice(void);//Naomi
@@ -26,7 +26,8 @@ void DoTotalInvoice(void);//Naomi
 // the github repo is invite-only.
 // to gain access, contact naomi
 CItem itemlist[5];
-int numitems = 0;
+int numitems = 0, itemCount = 0,
+MAX_ITEMS = 5; //placeholder value, modify as you wish
 int main()
 {
     //INSERT MENU FUNCTIONALITY; alyssa
@@ -78,14 +79,16 @@ int main()
             return 0;
             break; // likely wont run, but its here just in case
         case 1:
-            DoInitializePriceList(); // szymon
+            DoInitializePriceList(); // Szymon
             break;
         case 2:
-            DoDisplayFullPriceList(); // szymon
+            DoDisplayFullPriceList(); // Szymon
             break;
         case 3:
+            DoAddItemToList(); //Taras
             break;
         case 4:
+            DoSetItemPrice(); //Taras
             break;
         case 5:
             break;
@@ -193,4 +196,85 @@ void DoTotalInvoice(void)
     {
         totalcost += itemlist[i].GetPrice();
     }
+}
+
+void DoAddItemToList(void) {
+    if (itemCount >= MAX_ITEMS)
+    {
+        cout << "Cannot add item: the item list is full (maximum of " << MAX_ITEMS << " items).\n";
+        return;
+    }
+
+    int code = 0;
+    string description = "";
+    double price = 0.0;
+    double discountRate = 0.0;
+
+    cout << "Enter item code: ";
+    cin >> code;
+
+    for (int i = 0; i < itemCount; ++i)
+    {
+        if (itemlist[i].HasCode(code))
+        {
+            cout << "An item with code " << code << " already exists.\n";
+            return;
+
+        }
+    }
+
+    CItem newItem(code, description);
+
+    cout << "Enter price (enter 0 if not available): ";
+    cin >> price;
+    if (price < 0.0)
+    {
+        price = 0.0;
+    }
+
+    cout << "Enter discount rate (enter 0 if not available): ";
+
+    cin >> discountRate;
+    if (discountRate < 0.0)
+    {
+        discountRate = 0.0;
+    }
+
+    newItem.SetPrice(price);
+    newItem.SetDiscountRate(discountRate);
+
+    itemlist[itemCount] = newItem;
+    itemCount++;
+
+    cout << "Item added successfully.\n";
+}
+
+void DoSetItemPrice(void)
+{
+    int searchCode = 0;
+    double newPrice = 0.0;
+
+    cout << "Enter item code: ";
+    cin >> searchCode;
+
+    for (int i = 0; i < itemCount; ++i)
+    {
+        if (itemlist[i].HasCode(searchCode))
+        {
+            cout << "Enter new price: ";
+            cin >> newPrice;
+
+            if (newPrice < 0.0)
+            {
+                cout << "Price cannot be negative. Price not updated.\n";
+                return;
+            }
+
+            itemlist[i].SetPrice(newPrice);
+            cout << "Price updated successfully.\n";
+            return;
+        }
+    }
+
+    cout << "Item with code " << searchCode << " not found.\n";
 }

@@ -80,5 +80,3 @@ double CItem::GetDiscount(void)
 	return discount;
 }
 //BASIC FUNCTIONS - NAOMI
-
-

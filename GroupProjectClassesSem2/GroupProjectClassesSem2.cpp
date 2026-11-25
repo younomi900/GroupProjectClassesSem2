@@ -197,6 +197,7 @@ void DoTotalInvoice(void)
     {
         totalcost += itemlist[i].GetPrice();
     }
+	cout << "The total cost of the items is: " << fixed << setprecision(2) << totalcost;
 }
 
 void DoAddItemToList(void) {

@@ -1,6 +1,4 @@
 #include "CItem.h"
-CItem itemList[5];
-int itemCount;
 
 CItem::CItem(void)
 {

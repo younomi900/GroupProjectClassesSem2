@@ -25,9 +25,8 @@ void DoTotalInvoice(void);//Naomi
 // changes and blame can be found on the github repo.
 // the github repo is invite-only.
 // to gain access, contact naomi
-CItem itemlist[5];
-int numitems = 0, itemCount = 0,
-MAX_ITEMS = 5; //placeholder value, modify as you wish
+CItem itemlist[25];
+int numitems = 0, MAX_ITEMS = 25; //placeholder value, modify as you wish
 int main()
 {
     //INSERT MENU FUNCTIONALITY; alyssa
@@ -95,8 +94,10 @@ int main()
         case 6:
             break;
         case 7:
+			DoOrderCost(); //Naomi
             break;
         case 8:
+			DoTotalInvoice(); //Naomi
             break;
         case 9:
             break;
@@ -199,7 +200,7 @@ void DoTotalInvoice(void)
 }
 
 void DoAddItemToList(void) {
-    if (itemCount >= MAX_ITEMS)
+    if (numitems >= MAX_ITEMS)
     {
         cout << "Cannot add item: the item list is full (maximum of " << MAX_ITEMS << " items).\n";
         return;
@@ -213,7 +214,7 @@ void DoAddItemToList(void) {
     cout << "Enter item code: ";
     cin >> code;
 
-    for (int i = 0; i < itemCount; ++i)
+    for (int i = 0; i < numitems; ++i)
     {
         if (itemlist[i].HasCode(code))
         {
@@ -243,8 +244,8 @@ void DoAddItemToList(void) {
     newItem.SetPrice(price);
     newItem.SetDiscountRate(discountRate);
 
-    itemlist[itemCount] = newItem;
-    itemCount++;
+    itemlist[numitems] = newItem;
+    numitems++;
 
     cout << "Item added successfully.\n";
 }
@@ -257,7 +258,7 @@ void DoSetItemPrice(void)
     cout << "Enter item code: ";
     cin >> searchCode;
 
-    for (int i = 0; i < itemCount; ++i)
+    for (int i = 0; i < numitems; ++i)
     {
         if (itemlist[i].HasCode(searchCode))
         {

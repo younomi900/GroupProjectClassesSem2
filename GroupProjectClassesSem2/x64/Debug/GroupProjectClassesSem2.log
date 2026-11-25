@@ -1,2 +1,8 @@
-﻿GroupProjectClassesSem2.obj : error LNK2005: "int itemCount" (?itemCount@@3HA) already defined in CItem.obj
-C:\Users\szymo\source\repos\GroupProjectClassesSem2\x64\Debug\GroupProjectClassesSem2.exe : fatal error LNK1169: one or more multiply defined symbols found
+﻿  CItem.cpp
+  GroupProjectClassesSem2.cpp
+C:\Users\k00330070\Desktop\New folder\younomi900\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(62,19): warning C4101: 'converted_uc': unreferenced local variable
+C:\Users\k00330070\Desktop\New folder\younomi900\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(69,44): warning C4101: 'e': unreferenced local variable
+C:\Users\k00330070\Desktop\New folder\younomi900\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(70,40): warning C4101: 'e': unreferenced local variable
+C:\Users\k00330070\Desktop\New folder\younomi900\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(71,37): warning C4101: 'e': unreferenced local variable
+  Generating Code...
+  GroupProjectClassesSem2.vcxproj -> C:\Users\k00330070\Desktop\New folder\younomi900\GroupProjectClassesSem2\x64\Debug\GroupProjectClassesSem2.exe

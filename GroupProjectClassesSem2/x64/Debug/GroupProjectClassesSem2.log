@@ -1,8 +1,6 @@
-﻿  CItem.cpp
-  GroupProjectClassesSem2.cpp
-C:\Users\k00330070\Desktop\New folder\younomi900\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(62,19): warning C4101: 'converted_uc': unreferenced local variable
-C:\Users\k00330070\Desktop\New folder\younomi900\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(69,44): warning C4101: 'e': unreferenced local variable
-C:\Users\k00330070\Desktop\New folder\younomi900\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(70,40): warning C4101: 'e': unreferenced local variable
-C:\Users\k00330070\Desktop\New folder\younomi900\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(71,37): warning C4101: 'e': unreferenced local variable
-  Generating Code...
-  GroupProjectClassesSem2.vcxproj -> C:\Users\k00330070\Desktop\New folder\younomi900\GroupProjectClassesSem2\x64\Debug\GroupProjectClassesSem2.exe
+﻿  GroupProjectClassesSem2.cpp
+C:\Users\SVK\OneDrive\Desktop\GroupProjectClassesSem2-main\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(64,19): warning C4101: 'converted_uc': unreferenced local variable
+C:\Users\SVK\OneDrive\Desktop\GroupProjectClassesSem2-main\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(71,44): warning C4101: 'e': unreferenced local variable
+C:\Users\SVK\OneDrive\Desktop\GroupProjectClassesSem2-main\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(72,40): warning C4101: 'e': unreferenced local variable
+C:\Users\SVK\OneDrive\Desktop\GroupProjectClassesSem2-main\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(73,37): warning C4101: 'e': unreferenced local variable
+  GroupProjectClassesSem2.vcxproj -> C:\Users\SVK\OneDrive\Desktop\GroupProjectClassesSem2-main\x64\Debug\GroupProjectClassesSem2.exe

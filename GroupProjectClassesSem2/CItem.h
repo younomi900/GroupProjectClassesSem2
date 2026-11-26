@@ -26,12 +26,13 @@ public:
 	void Display(void);
 	double GetDiscount(void);
 	//BASIC FUNCTIONS - NAOMI
-	
-	//ADD THE REST OF THE CALLBACK FUNCTIONS
+
 	void DoAddItemToList(void);
 	void DoSetItemPrice(void);
-	//SetItemDiscountRate
-	//DoDisplayItem
+
+	void SetItemDiscountRate(void);//Rafal
+	void DoDisplayItem(void);//Rafal
+	void DoRemoveItemFromList(void);//Rafal
 	
 };
 

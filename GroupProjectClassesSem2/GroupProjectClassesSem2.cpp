@@ -1,7 +1,7 @@
 // #pragma once //caused compile errors on my home machine. should work in visual studio 
 #include "CItem.h"
-#include <string>
 #include <iostream>
+#include <string>
 //#include <cstdlib>
 using namespace std;
 
@@ -12,6 +12,11 @@ void DoDisplayFullPriceList(void);//Szymom
 
 void DoAddItemToList(void);//Taras
 void DoSetItemPrice(void);//Taras
+
+void DoSetItemDiscountRate(void);//Rafal
+void DoDisplayItem(void);
+void DoRemoveItemFromList();
+//Rafal
 
 void DoOrderCost(void);//Naomi
 void DoTotalInvoice(void);//Naomi
@@ -90,8 +95,10 @@ int main()
             DoSetItemPrice(); //Taras
             break;
         case 5:
+            DoSetItemDiscountRate(); // Rafal
             break;
         case 6:
+            DoDisplayItem(); //Rafal
             break;
         case 7:
 			DoOrderCost(); //Naomi
@@ -100,6 +107,7 @@ int main()
 			DoTotalInvoice(); //Naomi
             break;
         case 9:
+            DoRemoveItemFromList(); //Rafal
             break;
         default:
             cout << "??? what did you even do to get here\nplease contact me (alyssa) immediately if you see this. error code: c3 (defaulted)." << endl;
@@ -279,4 +287,54 @@ void DoSetItemPrice(void)
     }
 
     cout << "Item with code " << searchCode << " not found.\n";
+}
+
+void DoSetItemDiscountRate(void) {
+    int searchCode;
+    double newDiscountRate;
+
+    cout << "Enter the code of which item you'd like to change the discount rate of.\n";
+    cin >> searchCode;
+
+        for (int i = 0; i < numitems; ++i)
+        {
+            if (itemlist[i].HasCode(searchCode))
+            {
+                cout << "Enter new discount rate: ";
+                cin >> newDiscountRate;
+
+                if (newDiscountRate < 0.0)
+                {
+                    cout << "Discount rate cannot be negative. Price not updated.\n";
+                    return;
+                }
+
+                itemlist[i].SetDiscountRate(newDiscountRate);
+                cout << "Discount rate updated successfully.\n";
+                return;
+            }
+        }
+}
+
+void DoDisplayItem(void) {
+    int searchCode;
+
+    cout << "Enter the code of the item you wish to display\n";
+    cin >> searchCode;
+
+    for (int i = 0; i < numitems; ++i)
+    {
+        if (itemlist[i].HasCode(searchCode))
+        {
+            cout << "Code: " << itemlist[i].GetCode() << endl;
+            cout << "Description: " << itemlist[i].GetDescription() << endl;
+            cout << "Price: " << itemlist[i].GetPrice() << endl;
+            cout << "Discount Rate: " << itemlist[i].GetDiscountRate() << endl;
+        }
+    }
+
+}
+
+void DoRemoveItemFromList() { //Rafal; I'll try to get around to this
+
 }

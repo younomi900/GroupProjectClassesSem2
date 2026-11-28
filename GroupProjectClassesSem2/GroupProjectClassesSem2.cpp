@@ -34,6 +34,9 @@ CItem itemlist[25];
 int numitems = 0, MAX_ITEMS = 25; //placeholder value, modify as you wish
 int main()
 {
+    string user_choice = "10";
+    int converted_uc = stoi(user_choice);// conversion to handle non-integer input
+    while(not (user_choice.size() == 1 && converted_uc == 0)){
     //INSERT MENU FUNCTIONALITY; alyssa
     cout << "menu\nnote: the first character of your input is used\n\n" << endl;
     cout << "1. Initialize Price List" << endl; // cout is written multiple times for readability, -
@@ -47,8 +50,7 @@ int main()
     cout << "9. Remove Item from List" << endl;
     cout << "0. Quit" << endl;
     
-    string user_choice = "10";
-    int converted_uc = stoi(user_choice);// conversion to handle non-integer input
+
 
     while(user_choice == "10"){ // this whole block can probably be optimised a little but this is the simplest way at my current skill level to make this concept work.
     cout << user_choice << " / " << converted_uc << endl; //debug line - if i have done this correctly, the program should successfully handle any input. i have tried everything save for pasting an entire binary file in, and it handled it as expected.
@@ -74,7 +76,7 @@ int main()
         catch(const std::out_of_range& e){cout << "Number was too large. Please try again." << endl;}
         catch(const std::exception& e){cout << "Unexpected error. Please try again." << endl;}
         cout << user_choice << " / " << converted_uc << endl; //debug
-    
+    }
     cout << user_choice << " / eof / " << converted_uc << endl; //debug
     
 

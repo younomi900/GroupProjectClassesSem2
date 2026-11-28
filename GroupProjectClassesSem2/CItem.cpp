@@ -25,7 +25,6 @@ CItem::CItem(int code, string description, double price, double discountRate)
 }
 //CONSTRUCTOR FUNCTIONS - NAOMI
 
-
 void CItem::SetPrice(double price)
 {
 	m_Price = price;

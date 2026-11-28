@@ -2,6 +2,7 @@
 #include "CItem.h"
 #include <iostream>
 #include <string>
+#include <list>
 //#include <cstdlib>
 using namespace std;
 
@@ -30,8 +31,25 @@ void DoTotalInvoice(void);//Naomi
 // changes and blame can be found on the github repo.
 // the github repo is invite-only.
 // to gain access, contact naomi
-CItem itemlist[25];
-int numitems = 0, MAX_ITEMS = 25; //placeholder value, modify as you wish
+long long int MAX_ITEMS = 0;
+cout << "how long do you want the list to be? enter an integer: ";
+try{cin >> MAX_ITEMS;} // large try/catch block because if this doesnt work the whole program is set up for failure
+catch(const std::invalid_argument& e){
+    cout << "Not a valid number. Defaulting to list length of 25." << endl;
+    MAX_ITEMS = 25;
+}
+catch(const std::out_of_range& e){
+    cout << "Number was too large. Defaulting to list length of 25." << endl;
+    MAX_ITEMS = 25;
+}
+catch(const std::exception& e){
+    cout << "Unexpected error. Defaulting to list length of 25." << endl;
+    MAX_ITEMS = 25;
+}
+cout << endl;
+
+int numitems = 0;
+CItem itemlist[MAX_ITEMS];
 int main()
 {
     string user_choice = "10";
@@ -359,39 +377,40 @@ void DoDisplayItem(void) {
 }
 
 void DoRemoveItemFromList() { //Rafal; I'll try to get around to this
+    //update: was assigned to rafal but is mostly done by alyssa
     int searchCode = 0;
     cout << "Enter the item's code\n> ";
     cin >> searchCode;
     cout << endl; // flush output buffer and make output look cleaner
 
-    string descCheck_1 = itemlist[searchCode].GetDescription; //used for ECC
+    string descCheck_1 = itemlist[searchCode].GetDescription(); //used for ECC
 
     cout << "Code: " << itemlist[searchCode].GetCode() << endl;
     cout << "Description: " << itemlist[searchCode].GetDescription() << endl;
     
     cout << "Removing item.";
-    demoList.remove(searchCode);
+    itemlist[searchCode].remove(*);
     cout << ".";
-    if(descCheck_1 == itemlist[searchCode].GetDescription){
+    if(descCheck_1 == itemlist[searchCode].GetDescription()){
         cout << "\npossible error. checking.." << endl;
-        if(itemlist[searchCode].GetDescription == itemlist[searchCode+1].GetDescription || itemlist[searchCode].GetDescription == itemlist[searchCode-1].GetDescription){
+        if(itemlist[searchCode].GetDescription() == itemlist[searchCode+1].GetDescription() || itemlist[searchCode].GetDescription() == itemlist[searchCode-1].GetDescription()){
             cout << "false alarm; duplicate entry detected." << endl;
         }
     } else{
         cout << ".\ndone!" << endl;
-        char checkagain = "n";
+        char checkagain = 'n';
         cout << "display full price list to check? [y/N]: ";
         try{
         cin >> checkagain;
         }
-        catch(std::exception){
-            checkagain = "n"
+        catch(const std::exception& e){
+            checkagain = 'n';
             cout << "unexpected error: will skip displaying list and attempt to continue operating as normal." << endl;
         }
         cout << endl;
 
-        if(checkagain == "y" || checkagain == "Y"){
-            DoDisplayFullPriceList()
+        if(checkagain == 'y' || checkagain == 'Y'){
+            DoDisplayFullPriceList();
         }
     }
 }

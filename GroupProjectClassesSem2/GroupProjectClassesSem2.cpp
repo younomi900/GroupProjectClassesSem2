@@ -31,27 +31,32 @@ void DoTotalInvoice(void);//Naomi
 // changes and blame can be found on the github repo.
 // the github repo is invite-only.
 // to gain access, contact naomi
-long long int MAX_ITEMS = 0;
-cout << "how long do you want the list to be? enter an integer: ";
-try{cin >> MAX_ITEMS;} // large try/catch block because if this doesnt work the whole program is set up for failure
-catch(const std::invalid_argument& e){
-    cout << "Not a valid number. Defaulting to list length of 25." << endl;
-    MAX_ITEMS = 25;
-}
-catch(const std::out_of_range& e){
-    cout << "Number was too large. Defaulting to list length of 25." << endl;
-    MAX_ITEMS = 25;
-}
-catch(const std::exception& e){
-    cout << "Unexpected error. Defaulting to list length of 25." << endl;
-    MAX_ITEMS = 25;
-}
-cout << endl;
 
-int numitems = 0;
-CItem itemlist[MAX_ITEMS];
-int main()
-{
+//#define MAX_ITEMS 25
+int numitems = 0, MAX_ITEMS = 25;
+CItem itemlist[25];
+
+int main(void){
+    //int numitems = 0;
+    /*long long int MAX_ITEMS = 0;
+    cout << "how long do you want the list to be? enter an integer: ";
+    try{cin >> MAX_ITEMS;} // large try/catch block because if this doesnt work the whole program is set up for failure
+    catch(const std::invalid_argument& e){
+        cout << "Not a valid number. Defaulting to list length of 25." << endl;
+        MAX_ITEMS = 25;
+    }
+    catch(const std::out_of_range& e){
+        cout << "Number was too large. Defaulting to list length of 25." << endl;
+        MAX_ITEMS = 25;
+    }
+    catch(const std::exception& e){
+        cout << "Unexpected error. Defaulting to list length of 25." << endl;
+        MAX_ITEMS = 25;
+    }
+    cout << endl;
+    */
+    
+
     string user_choice = "10";
     int converted_uc = stoi(user_choice);// conversion to handle non-integer input
     while(not (user_choice.size() == 1 && converted_uc == 0)){
@@ -232,25 +237,6 @@ void DoTotalInvoice(void)
 
 void DoAddItemToList(void) {
     if (numitems >= MAX_ITEMS)
-    //comment from alyssa:
-    /*
-    i take issue with the execution of this concept. without using std::vector or whatever other
-    magic way to do a list with a changing length, it would be possible to instantiate 2 lists,
-    one which is actively modified and another which is repeatedly deleted and reinstantiated;
-    with their roles swapping consistently. let me elaborate:
-
-    make list 1. it can be 5, 10, 15 items long. doesnt matter.
-    when its full, make list 2, which is equal to  list1.size() += 1
-    copy the contents of list 1 into list 2, then delete list 1.
-
-    of course all of this could be done much more efficiently. as of typing i havent
-    dont enough research to confidently say anything else. maybe std::vector. im reading up on it now.
-
-    i will likely come back to this and implement this method of handling a large list,
-    but as of right now i have bigger priorities. i will bring up this issue on github and with my team.
-
-    thanks for coming to my ted talk.
-    */
     {
         cout << "Cannot add item: the item list is full (maximum of " << MAX_ITEMS << " items).\n";
         return;
@@ -389,8 +375,21 @@ void DoRemoveItemFromList() { //Rafal; I'll try to get around to this
     cout << "Description: " << itemlist[searchCode].GetDescription() << endl;
     
     cout << "Removing item.";
-    itemlist[searchCode].remove(*);
+
+    //behold: the library of my attempts at doing something along the lines of list.remove(x)
+    /*for(list<int>::iterator i=itemlist.begin(); i!=list1.end(); i++) //source: https://www.geeksforgeeks.org/cpp/delete-elements-c-stl-list/
+    itemlist.erase(searchCode); // this ONE line took like over an hour omg
     cout << ".";
+
+
+    for(int i=0;i<numitems;i++){
+        if(itemlist[i].GetCode() == searchCode){
+            itemlist[i].Goodbye();
+        }
+    }*/
+
+    cout << "gang idk what im doing" << endl;
+
     if(descCheck_1 == itemlist[searchCode].GetDescription()){
         cout << "\npossible error. checking.." << endl;
         if(itemlist[searchCode].GetDescription() == itemlist[searchCode+1].GetDescription() || itemlist[searchCode].GetDescription() == itemlist[searchCode-1].GetDescription()){

@@ -8,15 +8,15 @@ using namespace std;
 //FUNCTION PROTOTYPES
 
 void DoInitializePriceList(void);//Szymon
-void DoDisplayFullPriceList(void);//Szymom
+void DoDisplayFullPriceList(void);//Szymon
 
 void DoAddItemToList(void);//Taras
 void DoSetItemPrice(void);//Taras
 
 void DoSetItemDiscountRate(void);//Rafal
-void DoDisplayItem(void);
-void DoRemoveItemFromList();
-//Rafal
+void DoDisplayItem(void);//Rafal
+void DoRemoveItemFromList();//Rafal (and alyssa)
+
 
 void DoOrderCost(void);//Naomi
 void DoTotalInvoice(void);//Naomi
@@ -336,5 +336,39 @@ void DoDisplayItem(void) {
 }
 
 void DoRemoveItemFromList() { //Rafal; I'll try to get around to this
+    int searchCode = 0;
+    cout << "Enter the item's code\n> ";
+    cin >> searchCode;
+    cout << endl; // flush output buffer and make output look cleaner
 
+    string descCheck_1 = itemlist[searchCode].GetDescription; //used for ECC
+
+    cout << "Code: " << itemlist[searchCode].GetCode() << endl;
+    cout << "Description: " << itemlist[searchCode].GetDescription() << endl;
+    
+    cout << "Removing item.";
+    demoList.remove(searchCode);
+    cout << ".";
+    if(descCheck_1 == itemlist[searchCode].GetDescription){
+        cout << "\npossible error. checking.." << endl;
+        if(itemlist[searchCode].GetDescription == itemlist[searchCode+1].GetDescription || itemlist[searchCode].GetDescription == itemlist[searchCode-1].GetDescription){
+            cout << "false alarm; duplicate entry detected." << endl;
+        }
+    } else{
+        cout << ".\ndone!" << endl;
+        char checkagain = "n";
+        cout << "display full price list to check? [y/N]: ";
+        try{
+        cin >> checkagain;
+        }
+        catch(std::exception){
+            checkagain = "n"
+            cout << "unexpected error: will skip displaying list and attempt to continue operating as normal." << endl;
+        }
+        cout << endl;
+
+        if(checkagain == "y" || checkagain == "Y"){
+            DoDisplayFullPriceList()
+        }
+    }
 }

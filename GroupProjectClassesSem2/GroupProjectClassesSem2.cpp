@@ -74,9 +74,11 @@ int main()
         catch(const std::out_of_range& e){cout << "Number was too large. Please try again." << endl;}
         catch(const std::exception& e){cout << "Unexpected error. Please try again." << endl;}
         cout << user_choice << " / " << converted_uc << endl; //debug
-    }
+    
     cout << user_choice << " / eof / " << converted_uc << endl; //debug
     
+
+
     switch(converted_uc){ // THIS SWITCH SHOULD BE LEFT AT THE END OF THE CODE IN CASE OF A DEFAULT, WHERE THE CODE SHOULD TERMINATE, AND THE NEXT LINE AFTER THE SWITCH WILL ALSO TERMINATE
         case 0:
             cout << "exiting" << endl;
@@ -112,7 +114,7 @@ int main()
         default:
             cout << "??? what did you even do to get here\nplease contact me (alyssa) immediately if you see this. error code: c3 (defaulted)." << endl;
     }
-
+    }
     return 0;
 }
 
@@ -210,6 +212,25 @@ void DoTotalInvoice(void)
 
 void DoAddItemToList(void) {
     if (numitems >= MAX_ITEMS)
+    //comment from alyssa:
+    /*
+    i take issue with the execution of this concept. without using std::vector or whatever other
+    magic way to do a list with a changing length, it would be possible to instantiate 2 lists,
+    one which is actively modified and another which is repeatedly deleted and reinstantiated;
+    with their roles swapping consistently. let me elaborate:
+
+    make list 1. it can be 5, 10, 15 items long. doesnt matter.
+    when its full, make list 2, which is equal to  list1.size() += 1
+    copy the contents of list 1 into list 2, then delete list 1.
+
+    of course all of this could be done much more efficiently. as of typing i havent
+    dont enough research to confidently say anything else. maybe std::vector. im reading up on it now.
+
+    i will likely come back to this and implement this method of handling a large list,
+    but as of right now i have bigger priorities. i will bring up this issue on github and with my team.
+
+    thanks for coming to my ted talk.
+    */
     {
         cout << "Cannot add item: the item list is full (maximum of " << MAX_ITEMS << " items).\n";
         return;

@@ -149,8 +149,9 @@ int main(void){
 
 void DoInitializePriceList(void)
 {
-    double price = 0.0;
-    const int count = 5;
+    double price = 0.0, discountRate = 0.0;
+    int count = 5, code;
+    string description = "";
 
     if (numitems > 0) //this condition allows the user to overwrite the previous list if it exists.
     {
@@ -164,24 +165,31 @@ void DoInitializePriceList(void)
         }
     }
 
-    for (int i = 0; i < count; i++) //loops until every value in the list has a price assigned
+    for (int i = 0; i < count; i++) //loops until every value in the list has full details
     {
         do
         {
             cout << "Please enter the price for item " << (i + 1) << ": ";
-            if (!(cin >> price))
-            {
-                cin.clear(); //clears error flags, allowing cin stream to be used again
-                cin.ignore(1000, '\n'); //discards leftover input from the input buffer (large number of characters for simplicity)
-
-            }
-            if (price < 0)
+            cin >> price;
+            if (price <= 0)
             {
                 cout << "Please enter a number larger than 0."; //since the user's input was less than 0, the do/while loop gets repeated
             }
-        } while (price < 0);
+        } while (price <= 0);
         numitems += 1;
         itemlist[i].SetPrice(price);
+
+        cout << "Please enter the discount rate for item " << (i + 1) << ": ";
+        cin >> discountRate;
+        itemlist[i].SetDiscountRate(discountRate);
+
+        cout << "Please create a code for item " << (i + 1) << ": ";
+        cin >> code;
+
+        cout << "Please write a description for item " << (i + 1) << ": ";
+        cin >> description;
+
+        itemlist[i] = CItem(code, description, price, discountRate);
     }
     cout << "Price list initialized.\n";
 }
@@ -190,7 +198,12 @@ void DoDisplayFullPriceList()
 {
     for (int i = 0; i < 5; i++)
     {
-        cout << "The price for item " << (i + 1) << " is: " << itemlist[i].GetPrice() << endl; //lists all values by iterating through each value in the array
+        cout << "Item " << (i + 1) << ":" << endl;
+        cout << "~ ~ ~ ~ ~ ~ ~ ~ ~" << endl;
+        cout << "The price for item " << (i + 1) << " is: " << itemlist[i].GetPrice() << endl;
+        cout << "The discount rate for item " << (i + 1) << " is: " << itemlist[i].GetDiscountRate() << endl;
+        cout << "The code for item " << (i + 1) << " is: " << itemlist[i].GetCode() << endl;
+        cout << "The description for item " << (i + 1) << " is: " << itemlist[i].GetDescription() << endl << endl;
     }
 }
 

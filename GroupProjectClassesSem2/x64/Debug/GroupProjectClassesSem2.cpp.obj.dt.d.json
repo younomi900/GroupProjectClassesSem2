@@ -1,10 +1,10 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\svk\\onedrive\\desktop\\groupprojectclassessem2-main\\groupprojectclassessem2\\groupprojectclassessem2.cpp",
+        "Source": "c:\\users\\svk\\source\\repos\\groupprojectclassessem2\\groupprojectclassessem2\\groupprojectclassessem2.cpp",
         "ProvidedModule": "",
         "Includes": [
-            "c:\\users\\svk\\onedrive\\desktop\\groupprojectclassessem2-main\\groupprojectclassessem2\\citem.h",
+            "c:\\users\\svk\\source\\repos\\groupprojectclassessem2\\groupprojectclassessem2\\citem.h",
             "c:\\program files\\microsoft visual studio\\18\\insiders\\vc\\tools\\msvc\\14.52.37025\\include\\iostream",
             "c:\\program files\\microsoft visual studio\\18\\insiders\\vc\\tools\\msvc\\14.52.37025\\include\\yvals_core.h",
             "c:\\program files\\microsoft visual studio\\18\\insiders\\vc\\tools\\msvc\\14.52.37025\\include\\vcruntime.h",
@@ -132,7 +132,8 @@
             "c:\\program files\\microsoft visual studio\\18\\insiders\\vc\\tools\\msvc\\14.52.37025\\include\\iomanip",
             "c:\\program files\\microsoft visual studio\\18\\insiders\\vc\\tools\\msvc\\14.52.37025\\include\\xlocmon",
             "c:\\program files\\microsoft visual studio\\18\\insiders\\vc\\tools\\msvc\\14.52.37025\\include\\xloctime",
-            "c:\\program files\\microsoft visual studio\\18\\insiders\\vc\\tools\\msvc\\14.52.37025\\include\\string"
+            "c:\\program files\\microsoft visual studio\\18\\insiders\\vc\\tools\\msvc\\14.52.37025\\include\\string",
+            "c:\\program files\\microsoft visual studio\\18\\insiders\\vc\\tools\\msvc\\14.52.37025\\include\\list"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

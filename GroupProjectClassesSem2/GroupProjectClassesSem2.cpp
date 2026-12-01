@@ -60,6 +60,8 @@ int main(void){
     string user_choice = "10";
     int converted_uc = stoi(user_choice);// conversion to handle non-integer input
     while(not (user_choice.size() == 1 && converted_uc == 0)){
+       // --- possible fix if while loop below is reinstated. user_choice = "10"; // repeating these so that the while loop -
+       // --- possible fix if while loop below is reinstated. converted_uc = stoi(user_choice); // - doesnt accidentally exit
     //INSERT MENU FUNCTIONALITY; alyssa
     cout << "menu\nnote: the first character of your input is used\n\n" << endl;
     cout << "1. Initialize Price List" << endl; // cout is written multiple times for readability, -
@@ -75,10 +77,12 @@ int main(void){
     
 
 
-    while(user_choice == "10"){ // this whole block can probably be optimised a little but this is the simplest way at my current skill level to make this concept work.
+    /* commented out while loop as there was an issue with it / its possibly redundant. 
+    while (user_choice == "10") { // this whole block can probably be optimised a little but this is the simplest way at my current skill level to make this concept work.
+    */
     cout << user_choice << " / " << converted_uc << endl; //debug line - if i have done this correctly, the program should successfully handle any input. i have tried everything save for pasting an entire binary file in, and it handled it as expected.
-    user_choice = "10"; // repeating these so that the while loop -
-    converted_uc = stoi(user_choice); // - doesnt accidentally exit
+    // never runs? user_choice = "10"; // repeating these so that the while loop -
+    // never runs? converted_uc = stoi(user_choice); // - doesnt accidentally exit
         try {
             cin >> user_choice;
             converted_uc = stoi(user_choice);
@@ -99,7 +103,7 @@ int main(void){
         catch(const std::out_of_range& e){cout << "Number was too large. Please try again." << endl;}
         catch(const std::exception& e){cout << "Unexpected error. Please try again." << endl;}
         cout << user_choice << " / " << converted_uc << endl; //debug
-    }
+    // --- while loop removed }
     cout << user_choice << " / eof / " << converted_uc << endl; //debug
     
 
@@ -186,7 +190,7 @@ void DoDisplayFullPriceList()
 {
     for (int i = 0; i < 5; i++)
     {
-        cout << "The price for item " << (i + 1) << " is: " << itemlist[i].GetPrice(); //lists all values by iterating through each value in the array
+        cout << "The price for item " << (i + 1) << " is: " << itemlist[i].GetPrice() << endl; //lists all values by iterating through each value in the array
     }
 }
 

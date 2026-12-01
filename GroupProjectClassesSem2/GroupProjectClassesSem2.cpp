@@ -63,7 +63,7 @@ int main(void){
        // --- possible fix if while loop below is reinstated. user_choice = "10"; // repeating these so that the while loop -
        // --- possible fix if while loop below is reinstated. converted_uc = stoi(user_choice); // - doesnt accidentally exit
     //INSERT MENU FUNCTIONALITY; alyssa
-    cout << "menu\nnote: the first character of your input is used\n\n" << endl;
+    cout << "\n\nmenu\nnote: the first character of your input is used\n\n" << endl;
     cout << "1. Initialize Price List" << endl; // cout is written multiple times for readability, -
     cout << "2. Display Full Price List" << endl; // - as maximum code efficiency is not exactly a priority here.
     cout << "3. Add Item to List" << endl;
@@ -87,7 +87,7 @@ int main(void){
             cin >> user_choice;
             converted_uc = stoi(user_choice);
             cout << user_choice << " / eof / " << converted_uc << endl; //debug
-            if(user_choice.size() == 1 && converted_uc >= 0 && converted_uc <= 9){
+            if(not(user_choice.size() == 1 && converted_uc >= 0 && converted_uc <= 9)){
                 throw(converted_uc);
             }
             else{cout << "yay!" << endl;}
@@ -196,7 +196,7 @@ void DoInitializePriceList(void)
 
 void DoDisplayFullPriceList()
 {
-    for (int i = 0; i < 5; i++)
+    for (int i = 0; i < numitems; i++)
     {
         cout << "Item " << (i + 1) << ":" << endl;
         cout << "~ ~ ~ ~ ~ ~ ~ ~ ~" << endl;
@@ -381,6 +381,7 @@ void DoDisplayItem(void) {
 
 void DoRemoveItemFromList() { //Rafal; I'll try to get around to this
     //update: was assigned to rafal but is mostly done by alyssa
+    //update2: i am in hell.
     int searchCode = 0;
     cout << "Enter the item's code\n> ";
     cin >> searchCode;
@@ -405,12 +406,21 @@ void DoRemoveItemFromList() { //Rafal; I'll try to get around to this
         }
     }*/
 
-    cout << "gang idk what im doing" << endl;
+    //1st december. i feel so smart realising that i can just zero everything out instead of diving into advanced c++ XD
+    //either that or this whole project is built on a bad foundation. who am i to know
+    //also we have no destructor functions and thats all naomi's code so im NOT touching that
+    itemlist[searchCode].SetDiscountRate(0.0);
+    itemlist[searchCode].SetPrice(0.0);
+    itemlist[searchCode] = CItem(0, "nothing here yet", 0, 0);
+    cout << ".";
 
-    if(descCheck_1 == itemlist[searchCode].GetDescription()){
+
+    if(descCheck_1 == itemlist[searchCode].GetDescription() && descCheck_1 != "nothing here yet"){
         cout << "\npossible error. checking.." << endl;
         if(itemlist[searchCode].GetDescription() == itemlist[searchCode+1].GetDescription() || itemlist[searchCode].GetDescription() == itemlist[searchCode-1].GetDescription()){
             cout << "false alarm; duplicate entry detected." << endl;
+        } else{
+            cout << "it is quite possible that the item was not removed. use function << 2. Display Full Price List >> and check if the item was removed or not. (error c4: RI nest2 reached)" << endl;
         }
     } else{
         cout << ".\ndone!" << endl;
@@ -421,7 +431,7 @@ void DoRemoveItemFromList() { //Rafal; I'll try to get around to this
         }
         catch(const std::exception& e){
             checkagain = 'n';
-            cout << "unexpected error: will skip displaying list and attempt to continue operating as normal." << endl;
+            cout << "unexpected error (c5; checkagain not char): will skip displaying list and attempt to continue operating as normal." << endl;
         }
         cout << endl;
 

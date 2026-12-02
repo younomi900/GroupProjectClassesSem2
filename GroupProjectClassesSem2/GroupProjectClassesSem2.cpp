@@ -277,7 +277,7 @@ void DoAddItemToList(void) {
         }
     }
 
-    CItem newItem(code, description);
+    
 
     cout << "Enter price (enter 0 if not available): ";
     cin >> price;
@@ -294,8 +294,14 @@ void DoAddItemToList(void) {
         discountRate = 0.0;
     }
 
-    newItem.SetPrice(price);
-    newItem.SetDiscountRate(discountRate);
+	cout << "Enter description: ";
+	cin >> description;
+    if (description == "")
+    {
+		description = "";
+    }
+
+    CItem newItem(code, description, price, discountRate);
 
     itemlist[numitems] = newItem;
     numitems++;

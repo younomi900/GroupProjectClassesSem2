@@ -150,46 +150,58 @@ int main(void){
 void DoInitializePriceList(void)
 {
     double price = 0.0, discountRate = 0.0;
-    int count = 5, code;
+    int count = 1, code;
     string description = "";
+    char response = 'Y';
 
     if (numitems > 0) //this condition allows the user to overwrite the previous list if it exists.
     {
-        char response;
-        cout << "A price list already exists. Do you want to start over? (Y/N)";
+        cout << "A price list already exists. Do you want to start over? (Y/N): ";
         cin >> response;
         if (response != 'Y' && response != 'y')
         {
-            cout << "existing list kept.";
+            cout << "existing list kept.\n";
             return; //ends the function
         }
+        numitems = 0;
     }
 
-    for (int i = 0; i < count; i++) //loops until every value in the list has full details
+    while ((response == 'Y' || response == 'y') && numitems < MAX_ITEMS)
     {
-        do
-        {
-            cout << "Please enter the price for item " << (i + 1) << ": ";
-            cin >> price;
-            if (price <= 0)
+            do
             {
-                cout << "Please enter a number larger than 0."; //since the user's input was less than 0, the do/while loop gets repeated
+                cout << "Please enter the price for item " << (numitems + 1) << ": ";
+                cin >> price;
+                if (price <= 0)
+                {
+                    cout << "Please enter a number larger than 0.\n"; //since the user's input was less than 0, the do/while loop gets repeated
+                }
+            } while (price <= 0);
+
+            cout << "Please enter the discount rate for item " << (numitems + 1) << ": ";
+            cin >> discountRate;
+
+            cout << "Please create a code for item " << (numitems + 1) << ": ";
+            cin >> code;
+
+            cout << "Please write a description for item " << (numitems + 1) << ": ";
+            cin >> description;
+
+            itemlist[numitems] = CItem(code, description, price, discountRate);
+            numitems++;
+
+            if (numitems < MAX_ITEMS)
+            {
+                cout << "Do you want to add another item to the list? (Y/N): ";
+                cin >> response;
+                if (response != 'Y' && response != 'y')
+                {
+                    cout << "Price list initialized.\n";
+                    return;
+                }
             }
-        } while (price <= 0);
-        numitems += 1;
-        itemlist[i].SetPrice(price);
-
-        cout << "Please enter the discount rate for item " << (i + 1) << ": ";
-        cin >> discountRate;
-        itemlist[i].SetDiscountRate(discountRate);
-
-        cout << "Please create a code for item " << (i + 1) << ": ";
-        cin >> code;
-
-        cout << "Please write a description for item " << (i + 1) << ": ";
-        cin >> description;
-
-        itemlist[i] = CItem(code, description, price, discountRate);
+            else
+                cout << "The list is full.\n";
     }
     cout << "Price list initialized.\n";
 }
@@ -198,12 +210,9 @@ void DoDisplayFullPriceList()
 {
     for (int i = 0; i < numitems; i++)
     {
-        cout << "Item " << (i + 1) << ":" << endl;
+        cout << "Item " << (i + 1) << ":" << endl << endl;
+        itemlist[i].Display();
         cout << "~ ~ ~ ~ ~ ~ ~ ~ ~" << endl;
-        cout << "The price for item " << (i + 1) << " is: " << itemlist[i].GetPrice() << endl;
-        cout << "The discount rate for item " << (i + 1) << " is: " << itemlist[i].GetDiscountRate() << endl;
-        cout << "The code for item " << (i + 1) << " is: " << itemlist[i].GetCode() << endl;
-        cout << "The description for item " << (i + 1) << " is: " << itemlist[i].GetDescription() << endl << endl;
     }
 }
 

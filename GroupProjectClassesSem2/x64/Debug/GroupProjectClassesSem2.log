@@ -1,9 +1,0 @@
-﻿  CItem.cpp
-  GroupProjectClassesSem2.cpp
-C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(115,19): warning C4101: 'converted_uc': unreferenced local variable
-C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(122,44): warning C4101: 'e': unreferenced local variable
-C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(123,40): warning C4101: 'e': unreferenced local variable
-C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(124,37): warning C4101: 'e': unreferenced local variable
-C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(470,37): warning C4101: 'e': unreferenced local variable
-  Generating Code...
-  GroupProjectClassesSem2.vcxproj -> C:\Users\SVK\source\repos\GroupProjectClassesSem2\x64\Debug\GroupProjectClassesSem2.exe

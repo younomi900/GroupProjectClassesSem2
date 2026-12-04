@@ -100,17 +100,17 @@ int main(void){
     /* commented out while loop as there was an issue with it (constant looping of menu function) / its possibly redundant. 
     while (user_choice == "10") { // this whole block can probably be optimised a little but this is the simplest way at my current skill level to make this concept work.
     */
-    cout << user_choice << " / " << converted_uc << endl; //debug line - if i have done this correctly, the program should successfully handle any input. i have tried everything save for pasting an entire binary file in, and it handled it as expected.
+    // debug code: cout << user_choice << " / " << converted_uc << endl; //debug line - if i have done this correctly, the program should successfully handle any input. i have tried everything save for pasting an entire binary file in, and it handled it as expected.
     // never runs? (redundant anyway) user_choice = "10"; // repeating these so that the while loop -
     // never runs? converted_uc = stoi(user_choice); // - doesnt accidentally exit
         try {
             cin >> user_choice;
             converted_uc = stoi(user_choice);
-            cout << user_choice << " / eof / " << converted_uc << endl; //debug
+            // debug code: cout << user_choice << " / eof / " << converted_uc << endl; //debug
             if(not(user_choice.size() == 1 && converted_uc >= 0 && converted_uc <= 9)){
                 throw(converted_uc);
             }
-            else{cout << "yay!" << endl;}
+            
         }
         catch(int converted_uc) {
             cout << "Please enter a number from 0-9." << endl;
@@ -122,9 +122,9 @@ int main(void){
         catch(const std::invalid_argument& e){cout << "First character read was not a valid number. Please try again." << endl;}
         catch(const std::out_of_range& e){cout << "Number was too large. Please try again." << endl;}
         catch(const std::exception& e){cout << "Unexpected error. Please try again." << endl;}
-        cout << user_choice << " / " << converted_uc << endl; //debug
+        // debug code: cout << user_choice << " / " << converted_uc << endl; //debug
     // --- while loop end bracket removed " } "
-    cout << user_choice << " / eof / " << converted_uc << endl; //debug
+    // debug code: cout << user_choice << " / eof / " << converted_uc << endl; //debug
     
 
 
@@ -412,15 +412,14 @@ void DoDisplayItem(void) {
             cout << "Code: " << itemlist[i].GetCode() << endl;
             cout << "Description: " << itemlist[i].GetDescription() << endl;
             cout << "Price: " << itemlist[i].GetPrice() << endl;
-            cout << "Discount Rate: " << itemlist[i].GetDiscountRate() << endl;
+            cout << "Discount Rate: " << itemlist[i].GetDiscountRate() <<"%" << endl;
         }
     }
 
 }
 
-void DoRemoveItemFromList() { //Rafal- I'll try to get around to this
-    //update: was assigned to rafal but is mostly done by alyssa
-    //update2: i am in hell.
+void DoRemoveItemFromList() { //Alyssa
+    //update: i am in hell.
     int searchCode = 0;
     cout << "Enter the item's code\n> ";
     cin >> searchCode;

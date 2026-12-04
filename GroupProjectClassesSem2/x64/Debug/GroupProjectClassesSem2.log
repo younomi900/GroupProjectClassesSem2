@@ -1,7 +1,7 @@
 ﻿  GroupProjectClassesSem2.cpp
-C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(114,19): warning C4101: 'converted_uc': unreferenced local variable
-C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(121,44): warning C4101: 'e': unreferenced local variable
-C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(122,40): warning C4101: 'e': unreferenced local variable
-C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(123,37): warning C4101: 'e': unreferenced local variable
-C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(466,37): warning C4101: 'e': unreferenced local variable
+C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(116,19): warning C4101: 'converted_uc': unreferenced local variable
+C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(123,44): warning C4101: 'e': unreferenced local variable
+C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(124,40): warning C4101: 'e': unreferenced local variable
+C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(125,37): warning C4101: 'e': unreferenced local variable
+C:\Users\SVK\source\repos\GroupProjectClassesSem2\GroupProjectClassesSem2\GroupProjectClassesSem2.cpp(470,37): warning C4101: 'e': unreferenced local variable
   GroupProjectClassesSem2.vcxproj -> C:\Users\SVK\source\repos\GroupProjectClassesSem2\x64\Debug\GroupProjectClassesSem2.exe

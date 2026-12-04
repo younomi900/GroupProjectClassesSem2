@@ -1,4 +1,3 @@
-// #pragma once //caused compile errors on my home machine. should work in visual studio 
 #include "CItem.h"
 #include <iostream>
 #include <string>
@@ -124,7 +123,7 @@ int main(void){
         catch(const std::out_of_range& e){cout << "Number was too large. Please try again." << endl;}
         catch(const std::exception& e){cout << "Unexpected error. Please try again." << endl;}
         cout << user_choice << " / " << converted_uc << endl; //debug
-    // --- while loop removed " } "
+    // --- while loop end bracket removed " } "
     cout << user_choice << " / eof / " << converted_uc << endl; //debug
     
 
@@ -391,6 +390,9 @@ void DoSetItemDiscountRate(void) {
                 itemlist[i].SetDiscountRate(newDiscountRate);
                 cout << "Discount rate updated successfully.\n";
                 return;
+            }
+            else {
+                cout << "No item with code " << searchCode << " found. Please try again.\n";
             }
         }
 }

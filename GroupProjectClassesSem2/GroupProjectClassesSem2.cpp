@@ -266,6 +266,8 @@ void DoOrderCost(void)
             }
             cout << "The total cost is: " << cost;
         }
+		else
+			cout << "Invalid Item Number" << endl;
     }
 
 }

@@ -258,13 +258,13 @@ void DoOrderCost(void)
 
             if (response == 'y' || response == 'Y')
             {
-               cost = (quan * itemlist[i].GetPrice()) * itemlist[i].GetDiscount();
+               cost = (quan * itemlist[i].GetPrice()) * itemlist[i].GetDiscount() / 100;
             }
             else
             {
                cost = quan * itemlist[i].GetPrice();
             }
-            cout << "The total cost is: " << cost;
+            cout << "The total cost is: " << fixed << setprecision(2) << cost;
         }
 		else
 			cout << "Invalid Item Number" << endl;

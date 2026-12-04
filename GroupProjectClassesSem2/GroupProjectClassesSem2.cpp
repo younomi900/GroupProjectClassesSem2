@@ -55,7 +55,28 @@ int main(void){
     }
     cout << endl;
     */
-    
+    string password = "cisco";
+    string user_password;
+	int attempts = 0;
+	cout << "Welcome to the Shopping App Program. Please enter the password to continue: " << endl;
+    cin >> user_password;
+
+	if (user_password != password) 
+    {
+        while (user_password != password && attempts < 2) 
+        {
+			cout << "Incorrect password. Please try again: " << endl;
+			cin >> user_password;
+			attempts++;
+		}
+
+		if (user_password != password) 
+        {
+			cout << "Too many incorrect attempts. Exiting program." << endl;
+			return 0;
+		}
+	} //Rafal
+
 
     string user_choice = "10";
     int converted_uc = stoi(user_choice);// conversion to handle non-integer input
@@ -77,11 +98,11 @@ int main(void){
     
 
 
-    /* commented out while loop as there was an issue with it / its possibly redundant. 
+    /* commented out while loop as there was an issue with it (constant looping of menu function) / its possibly redundant. 
     while (user_choice == "10") { // this whole block can probably be optimised a little but this is the simplest way at my current skill level to make this concept work.
     */
     cout << user_choice << " / " << converted_uc << endl; //debug line - if i have done this correctly, the program should successfully handle any input. i have tried everything save for pasting an entire binary file in, and it handled it as expected.
-    // never runs? user_choice = "10"; // repeating these so that the while loop -
+    // never runs? (redundant anyway) user_choice = "10"; // repeating these so that the while loop -
     // never runs? converted_uc = stoi(user_choice); // - doesnt accidentally exit
         try {
             cin >> user_choice;
@@ -103,7 +124,7 @@ int main(void){
         catch(const std::out_of_range& e){cout << "Number was too large. Please try again." << endl;}
         catch(const std::exception& e){cout << "Unexpected error. Please try again." << endl;}
         cout << user_choice << " / " << converted_uc << endl; //debug
-    // --- while loop removed }
+    // --- while loop removed " } "
     cout << user_choice << " / eof / " << converted_uc << endl; //debug
     
 
@@ -138,7 +159,7 @@ int main(void){
 			DoTotalInvoice(); //Naomi
             break;
         case 9:
-            DoRemoveItemFromList(); //Rafal
+            DoRemoveItemFromList(); //Alyssa
             break;
         default:
             cout << "??? what did you even do to get here\nplease contact me (alyssa) immediately if you see this. error code: c3 (defaulted)." << endl;
@@ -318,8 +339,7 @@ void DoAddItemToList(void) {
     cout << "Item added successfully.\n";
 }
 
-void DoSetItemPrice(void)
-{
+void DoSetItemPrice(void) {
     int searchCode = 0;
     double newPrice = 0.0;
 
@@ -394,7 +414,7 @@ void DoDisplayItem(void) {
 
 }
 
-void DoRemoveItemFromList() { //Rafal; I'll try to get around to this
+void DoRemoveItemFromList() { //Rafal- I'll try to get around to this
     //update: was assigned to rafal but is mostly done by alyssa
     //update2: i am in hell.
     int searchCode = 0;
